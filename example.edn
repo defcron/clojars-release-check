@@ -1,0 +1,5 @@
+{:group "metosin"
+ :artifact "malli"
+ :version "0.20.3"
+ :sha256 {:jar "87aa0651dc514a70866c22d156a4968c2b764015bd336f41eb270b38ab8f5b81"
+          :pom "a82953a90792258cbec31e82abe1fec2d3d7ccc36f76b818ccb32d93b1706eca"}}
