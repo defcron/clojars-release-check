@@ -11,3 +11,7 @@ The example downloads and hashes the live [Malli 0.20.3](https://clojars.org/met
 A pass exits 0. A hash mismatch exits 2, and unavailable evidence or invalid input exits 3. The JSON records the coordinate, version, expected and observed hashes for successful downloads, and any missing response or failed checks. Redirects are disabled, the host is fixed to Clojars, and each file is capped at 16 MiB. The checker reads bytes and never loads JARs or parses POM XML.
 
 These checks establish whether the downloaded bytes match a trusted manifest. Keep the manifest separate from any upstream checksum downloaded during verification. Contact [Jeremy Carter](mailto:jeremy@jeremycarter.ca).
+
+## Sponsor maintenance
+
+Support Clojars Release Check maintenance through [GitHub Sponsors](https://github.com/sponsors/defcron).
