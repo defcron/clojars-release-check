@@ -1,0 +1,46 @@
+name: Verify Clojars example
+
+on:
+  push:
+    paths:
+      - clojars_check.clj
+      - example.edn
+      - .github/workflows/verify-example.yml
+  pull_request:
+    paths:
+      - clojars_check.clj
+      - example.edn
+      - .github/workflows/verify-example.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install pinned Babashka
+        run: |
+          archive=babashka-1.12.211-linux-amd64-static.tar.gz
+          curl --proto '=https' --fail --silent --show-error --location --max-time 90 \
+            "https://github.com/babashka/babashka/releases/download/v1.12.211/$archive" \
+            --output "$RUNNER_TEMP/$archive"
+          echo "1a669b926c78767920acb84aec4e33f8f30ab1cf86c8c53bb084a8f38f6ad729  $RUNNER_TEMP/$archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/babashka"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/babashka" bb
+          echo "$RUNNER_TEMP/babashka" >> "$GITHUB_PATH"
+      - name: Verify the published JAR and POM
+        run: bb clojars_check.clj example.edn > verification.json
+      - name: Retain the verification report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: clojars-verification
+          path: verification.json
+          if-no-files-found: ignore
+          retention-days: 7
